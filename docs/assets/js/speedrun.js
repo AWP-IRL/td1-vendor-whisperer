@@ -368,7 +368,7 @@
     roundRect(pad, pad + 2, 4, 22, 2);
     ctx.fill();
 
-    txt("Lap Timer", pad + 14, pad + 13, `700 22px ${SANS}`, "#ffffff");
+    txt("Amherst's Apartment Speedrun Timer", pad + 14, pad + 13, `700 22px ${SANS}`, "#ffffff");
     txt("Laps and totals by class · " + new Date().toLocaleString(), pad, pad + 40, `400 13px ${SANS}`, MUTED);
 
     /* ---- laps panel ----
@@ -469,7 +469,7 @@
     });
 
     /* ---- footer ---- */
-    txt("Lap 1 is the lead-in: included in GE, excluded from overall and per-class lap times.",
+    txt("Lap 1 is the lead-in: included for GE credits, excluded from overall and per-class lap times.",
         left, totalsTop + totalsH + 22, `400 12px ${SANS}`, MUTED);
 
     return canvas;
