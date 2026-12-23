@@ -51,6 +51,7 @@ main {
   gap: 10px;
   margin-bottom: 16px;
   flex-wrap: wrap;
+  width: auto;
 }
 
 .controls label  {
@@ -82,7 +83,6 @@ select:focus  {
   gap: 8px;
   font-size: .78rem;
   color: #9aa3b5;
-  width: auto;
 }
 
 .legend .bar  {
