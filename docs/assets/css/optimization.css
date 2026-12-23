@@ -16,6 +16,19 @@ h1  {
   color: #FF7F00;
 }
 
+h2  {
+  font-size: 1rem;
+  margin: 0 0 4px;
+  color: #FF7F00;
+}
+
+ul {
+	margin-top: 0px;
+	margin-bottom: 0px;
+	padding-bottom: 0px;
+	padding-left: 15px;
+}
+
 .body-container {
 	justify-content: center;
 }
