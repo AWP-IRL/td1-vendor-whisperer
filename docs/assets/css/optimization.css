@@ -96,6 +96,7 @@ select:focus  {
   background: #0d1016;
   border: 1px solid #2a3140;
   border-radius: 10px;
+  width: auto;
 }
 
 table  {
