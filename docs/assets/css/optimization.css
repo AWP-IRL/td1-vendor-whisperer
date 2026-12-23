@@ -74,7 +74,7 @@ select:focus  {
 
 .legend  {
   --margin-left: auto;
-  margin-left: 10px;
+  margin-left: 650px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -86,7 +86,7 @@ select:focus  {
   width: 120px;
   height: 10px;
   border-radius: 5px;
-  background: linear-gradient(90deg, rgb(46,160,67), rgb(215,58,73));
+  background: linear-gradient(90deg, rgb(49,99,97), rgb(178,67,49));
 }
 
 .table-wrap  {
