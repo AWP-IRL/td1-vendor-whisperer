@@ -16,6 +16,16 @@ h1  {
   color: #FF7F00;
 }
 
+.body-container {
+	justify-content: center;
+}
+
+main {
+	max-width: 80%;
+	margin: auto;
+	justify-content: center;
+}
+
 .sub  {
   color: #9aa3b5;
   font-size: .85rem;
