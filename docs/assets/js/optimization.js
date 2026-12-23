@@ -65,8 +65,8 @@ var DATA = {
 	]
 };
 
-var GREEN = [46, 160, 67];
-var RED = [215, 58, 73];
+var GREEN = [49, 99, 97];
+var RED = [178, 67, 49];
 var TECH_PER_OPT = 50;
 
 var tbody = document.getElementById('tbody');
