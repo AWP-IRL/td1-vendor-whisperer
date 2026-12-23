@@ -1,0 +1,161 @@
+*  {
+  --box-sizing: border-box;
+}
+
+body  {
+  margin: 0;
+  padding: 24px;
+  background: #000000;
+  color: #e6e9f0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+h1  {
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+  color: #FF7F00;
+}
+
+.sub  {
+  color: #9aa3b5;
+  font-size: .85rem;
+  margin: 0 0 18px;
+}
+
+.controls  {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.controls label  {
+  font-weight: 600;
+  font-size: .9rem;
+  color: #e6e9f0;
+}
+
+select  {
+  padding: 8px 12px;
+  border: 1px solid #2a3140;
+  border-radius: 8px;
+  background: #14181f;
+  color: #e6e9f0;
+  font-size: .95rem;
+  min-width: 200px;
+  cursor: pointer;
+}
+
+select:focus  {
+  outline: 2px solid #5a3df0;
+  outline-offset: 1px;
+}
+
+.legend  {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  color: #9aa3b5;
+}
+
+.legend .bar  {
+  width: 120px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgb(46,160,67), rgb(215,58,73));
+}
+
+.table-wrap  {
+  overflow-x: auto;
+  background: #0d1016;
+  border: 1px solid #2a3140;
+  border-radius: 10px;
+}
+
+table  {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 1040px;
+  font-size: .9rem;
+}
+
+th, td  {
+  padding: 8px 10px;
+  border-bottom: 1px solid #232a36;
+  text-align: center;
+}
+
+thead th  {
+  background: #14181f;
+  color: #9aa3b5;
+  font-size: .74rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+thead th.g1  {
+  background: #10203a;
+  color: #7fb2ff;
+}
+
+thead th.g2  {
+  background: #211a3a;
+  color: #b9a4ff;
+}
+
+tbody tr:last-child td  {
+  border-bottom: none;
+}
+
+tbody tr:hover  {
+  background: #14181f;
+}
+
+td.stat  {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #e6e9f0;
+}
+
+td.num  {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #c3c9d6;
+}
+
+td.group-sep  {
+  border-left: 2px solid #2a3140;
+}
+
+input[type="number"]  {
+  width: 100%;
+  max-width: 130px;
+  padding: 6px 8px;
+  border: 1px solid #2a3140;
+  border-radius: 6px;
+  background: #14181f;
+  color: #e6e9f0;
+  font-size: .88rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="number"]:focus  {
+  outline: 2px solid #5a3df0;
+  outline-offset: 1px;
+  border-color: #5a3df0;
+}
+
+td.calc  {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color .15s ease, color .15s ease;
+  min-width: 110px;
+  color: #e6e9f0;
+}
