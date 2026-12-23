@@ -82,6 +82,7 @@ select:focus  {
   gap: 8px;
   font-size: .78rem;
   color: #9aa3b5;
+  width: auto;
 }
 
 .legend .bar  {
