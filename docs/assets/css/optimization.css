@@ -42,7 +42,7 @@ main {
 }
 
 .controls  {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
@@ -90,7 +90,6 @@ select:focus  {
 }
 
 .table-wrap  {
-  display: inline-flex;
   overflow-x: auto;
   background: #0d1016;
   border: 1px solid #2a3140;
