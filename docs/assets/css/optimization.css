@@ -100,8 +100,8 @@ select:focus  {
 
 table  {
   border-collapse: collapse;
-  width: 100%;
-  min-width: 1040px;
+  width: auto;
+  --min-width: 1040px;
   font-size: .9rem;
 }
 
