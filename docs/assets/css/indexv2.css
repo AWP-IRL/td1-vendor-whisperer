@@ -18,6 +18,8 @@
   	--drawer-width: min(320px, 85vw);
   }
 
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+
   body.menu-open {
   	overflow: hidden;
   }
