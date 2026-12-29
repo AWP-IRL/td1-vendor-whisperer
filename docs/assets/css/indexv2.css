@@ -444,19 +444,6 @@
   	h1 {
   		font-size: 26px;
   	}
-
-  	.logo-bgdcircle,
-  	.logo-cart,
-  	.logo-bskt,
-  	.logo-wheel1,
-  	.logo-wheel2 {
-  		zoom: 0.8;
-  	}
-
-  	.logo-container {
-  		width: 103px;
-  		height: 103px;
-  	}
   }
 
   /* md */
@@ -464,22 +451,12 @@
   	.body-container {
   		max-width: 640px;
   	}
+	.title-logo-text {
+		font-size: 1rem;
+	}
 
   	h1 {
   		font-size: 22px;
-  	}
-
-  	.logo-bgdcircle,
-  	.logo-cart,
-  	.logo-bskt,
-  	.logo-wheel1,
-  	.logo-wheel2 {
-  		zoom: 0.7;
-  	}
-
-  	.logo-container {
-  		width: 90px;
-  		height: 90px;
   	}
   }
 
@@ -503,19 +480,6 @@
 
   	ul {
   		font-size: 12px;
-  	}
-
-  	.logo-bgdcircle,
-  	.logo-cart,
-  	.logo-bskt,
-  	.logo-wheel1,
-  	.logo-wheel2 {
-  		zoom: 0.5;
-  	}
-
-  	.logo-container {
-  		width: 64px;
-  		height: 64px;
   	}
   }
 
