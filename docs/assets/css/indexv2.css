@@ -162,20 +162,6 @@
   .submenu-toggle[aria-expanded="true"] { color: var(--menu-brand); }
   .submenu-toggle[aria-expanded="true"] .chevron { transform: rotate(225deg); margin-top: 3px; }
 
-	/* Full-row variant: the label is not a link, the entire row toggles */
-	.submenu-toggle.row-toggle {
-	  width: 100%;
-	  flex: none;
-	  justify-content: space-between;
-	}
-
-	/* Keep the hover/expanded states identical for the full row */
-	.submenu-toggle.row-toggle:hover,
-	.submenu-toggle.row-toggle[aria-expanded="true"] {
-	  background: var(--menu-surface-dim);
-	  color: var(--menu-brand);
-	}
-
   /* ---------- Submenu (grid-rows animation) ---------- */
   .submenu {
     display: grid;
@@ -191,6 +177,20 @@
     border-left: 1px solid var(--menu-border);
     margin-left: 0.75rem;
   }
+
+	/* Full-row variant: the label is not a link, the entire row toggles */
+	.submenu-toggle.row-toggle {
+	  width: 100%;
+	  flex: none;
+	  justify-content: space-between;
+	}
+
+	/* Keep the hover/expanded states identical for the full row */
+	.submenu-toggle.row-toggle:hover,
+	.submenu-toggle.row-toggle[aria-expanded="true"] {
+	  background: var(--menu-surface-dim);
+	  color: var(--menu-brand);
+	}
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; }
