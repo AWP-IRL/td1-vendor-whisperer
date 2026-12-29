@@ -86,6 +86,7 @@
 	return formatter.formatToParts(Date.now())
 		.find(part => part.type === "timeZoneName")['value'];
 }
+})();
 
 	var timestamp = document.getElementById('ge1stamp');
 	var strCDD = timestamp.innerHTML;
@@ -125,4 +126,3 @@
 			}
 		}
 	, 1000);
-})();
