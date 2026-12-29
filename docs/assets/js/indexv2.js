@@ -3,7 +3,7 @@
 
 	var timestamp = document.getElementById('ge1stamp');
 	var strCDD = timestamp.innerHTML;
-	t = new Date(strCDD);
+	var t = new Date(strCDD);
 	timestamp.innerHTML = "" + t.getFullYear() + '-' + ("0" + (t.getMonth() + 1)).slice(-2) + '-' + ("0" + t.getDate()).slice(-2) + ' ' + t.getHours() + ':' + ("0" + t.getMinutes()).slice(-2) + ' UTC' + t.getTimezoneOffset() / -60 + ' (' + getTimeZoneDisplayName("short") + ')';
 
 	var timestamp = document.getElementById('ge0stamp'); 
