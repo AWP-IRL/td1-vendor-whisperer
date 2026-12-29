@@ -181,12 +181,10 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; }
   }
-
-.main-container { margin-top: 72px; }
   
 .title-logo-container {
-	width: 32px;
-	height: 32px;
+	width: 44px;
+	height: 4432px;
 	background-color: transparent;
 	position: relative;
 	margin: auto 0px auto;
@@ -200,7 +198,7 @@
 	z-index: 1;
 	border-radius: 50%;
 	opacity: 0.2;
-	zoom: 0.25;
+	zoom: 0.34;
 }
 
 .title-logo-cart {
@@ -210,7 +208,7 @@
 	position: absolute;
 	z-index: 2;
 	clip-path: polygon(14px 16px, 24px 16px, 30px 38px, 113px 38px, 101px 88px, 32px 88px);
-	zoom: 0.25;
+	zoom: 0.34;
 }
 
 .title-logo-bskt {
@@ -221,7 +219,7 @@
 	z-index: 3;
 	clip-path: polygon(34px 50px, 98px 50px, 92px 78px, 41px 78px);
 	opacity: 0.6;
-	zoom: 0.25;
+	zoom: 0.34;
 }
 
 .title-logo-wheel1 {
@@ -233,7 +231,7 @@
 	border-radius: 50%;
 	left: 31px;
 	top: 96px;
-	zoom: 0.25;
+	zoom: 0.34;
 }
 
 .title-logo-wheel2 {
@@ -245,7 +243,7 @@
 	border-radius: 50%;
 	left: 78px;
 	top: 96px;
-	zoom: 0.25;
+	zoom: 0.34;
 }
 
 .title-logo-text {
@@ -317,7 +315,7 @@ ul {
 	display: flex;
 	flex-direction: column;	
 	max-width: 80%;
-	margin-top: 50px;
+	margin-top: 72px;
 	position: absolute;
 	/*left: 0;*/
 	top: 0;
