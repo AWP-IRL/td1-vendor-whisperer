@@ -54,7 +54,7 @@
 
   .site-title {
   	font-weight: 600;
-  	font-size: 1.15rem;
+  	font-size: 2rem;
   	color: var(--menu-brand);
   	text-decoration: none;
   }
@@ -344,6 +344,7 @@
   p {
   	font-size: 16px;
   	text-align: left;
+	margin: 0;
   }
 
   a.bdy:link {
@@ -359,7 +360,8 @@
   	font-size: 32px;
   	text-align: left;
   	font-weight: normal;
-  	margin-top: 0px;
+  	margin-top: 8px;
+	margin-bottom: 8px;
   }
 
   h2 {
