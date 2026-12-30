@@ -374,8 +374,10 @@ h1 {
 }
 
 h2 {
-  color: var(--col-or);
-  font-size: 18px;
+	color: var(--col-or);
+	font-size: 18px;
+	margin-top: 14px;
+	margin-bottom: 14px;
 }
 
 ul {
