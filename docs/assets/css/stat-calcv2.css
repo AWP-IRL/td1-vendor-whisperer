@@ -359,7 +359,7 @@ p {
 	margin-bottom: 14px;
 }
 
-button {
+.body-container button {
 	display: block;
 	margin: 0 auto;
 	background-color: #212121;
