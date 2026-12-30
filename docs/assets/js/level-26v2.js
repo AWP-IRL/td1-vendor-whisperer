@@ -136,6 +136,3 @@ function countDownOut (toDate, toElement) {
 			.find(part => part.type === "timeZoneName")['value'];
 	}
 })();
-
-
-
