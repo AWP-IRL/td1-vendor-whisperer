@@ -383,6 +383,15 @@
   	padding-left: 15px;
   	font-size: 16px;
   }
+  
+	hr {
+		border-width: 1px;
+		border-style: inset;
+		margin-block: 0.5em;
+		margin-inline: auto;
+		overflow: hidden;
+		display: block;
+	}
 
   .body-container {
   	display: flex;
