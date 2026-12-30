@@ -347,11 +347,18 @@ h1 {
 	color: var(--menu-brand);
 	font-size: 24px;
 	text-align: center;
+	margin-top: 15px;
+	margin-bottom: 15px;
 }
 
 h2 {
 	color: var(--menu-brand);
 	font-size: 18px;
+}
+
+p {
+	margin-top: 14px;
+	margin-bottom: 14px;
 }
 
 ul {
