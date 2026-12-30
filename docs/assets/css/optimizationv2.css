@@ -370,6 +370,10 @@ main ul {
 	padding-left: 15px;
 }
 
+.body-container {
+	justify-content: center;
+}
+
 main {
 	max-width: 80%;
 	margin: auto;
