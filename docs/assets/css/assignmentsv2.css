@@ -378,6 +378,12 @@ h2 {
   font-size: 18px;
 }
 
+ul {
+	left-padding: 14px;
+	top-margin: 10px;
+	bottom-margin: 10px;
+}
+
 .body-container {
 	justify-content: center;
 }
