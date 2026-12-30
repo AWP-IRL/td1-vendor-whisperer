@@ -384,6 +384,11 @@ ul {
 	margin-bottom: 14px;
 }
 
+ul ul {
+	margin-top: 0px;
+	margin-bottom: 0px;
+}
+
 .body-container {
 	justify-content: center;
 }
