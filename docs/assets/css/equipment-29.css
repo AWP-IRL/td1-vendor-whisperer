@@ -581,6 +581,9 @@ tr {
 	.body-container {
 		max-width: 640px;
 	}
+	.site-title {
+		font-size: 1rem;
+	}
 }
 
 /* sm */

@@ -527,3 +527,49 @@ td.calc  {
   min-width: 110px;
   color: #e6e9f0;
 }
+
+/* xxl */
+@media only screen (max-width: 1536px) {
+	.body-container {
+		max-width: 1280px;
+	}
+}
+
+/* xl */
+@media (max-width: 1280px) {
+	.body-container {
+		max-width: 1024px;
+	}
+}
+
+/* lg */
+@media (max-width: 1024px) {
+	.body-container {
+		max-width: 768px;
+	}
+}
+
+/* md */
+@media (max-width: 768px) {
+	.body-container {
+		max-width: 640px;
+	}
+	.site-title {
+		font-size: 1rem;
+	}
+}
+
+/* sm */
+@media (max-width: 640px) {
+	.body-container {
+		max-width: 480px;
+	}
+}
+
+/* xs */
+@media (max-width: 480px) {
+	.body-container {
+		max-width: 100%;
+	}
+
+}
