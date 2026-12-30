@@ -378,6 +378,7 @@ main {
 	max-width: 80%;
 	margin: auto;
 	justify-content: center;
+	width: max-content;
 }
 
 .sub  {
