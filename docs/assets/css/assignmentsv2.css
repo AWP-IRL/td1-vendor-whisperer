@@ -389,6 +389,15 @@ ul ul {
 	margin-bottom: 0px;
 }
 
+hr {
+	border-width: 1px;
+	border-style: inset;
+	margin-block: 0.5em;
+	margin-inline: auto;
+	overflow: hidden;
+	display: block;
+}
+
 .body-container {
 	justify-content: center;
 }
