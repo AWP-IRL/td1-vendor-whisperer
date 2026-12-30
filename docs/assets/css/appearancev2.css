@@ -411,8 +411,8 @@ ul {
 }
 
 #childtext {
-	max-width: 400px;
-	float: left;
+	/*max-width: 400px;*/
+	width: calc((100% - 730px)/2 - 5px);
 	padding: 5px;
 }
 
