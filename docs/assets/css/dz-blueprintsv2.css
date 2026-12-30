@@ -13,6 +13,8 @@
   	/* site body text */
   	--menu-ink-soft: #b9b9b9;
   	/* site body links */
+	--col-sup: #af4296;
+	--col-spe: #5080ff;
   	--menu-border: #2a2a2a;
   	--menu-speed: 250ms;
   	--drawer-width: min(320px, 85vw);
@@ -381,11 +383,11 @@ ul {
 }
 
 .sp {
-  color: #5572d4;
+  color: var(--col-spe);
 }
 
 .su, .ve {
-  color: #9b5a88;
+  color: var(--col-sup);
 }
 
 .he, .el, .ch {
