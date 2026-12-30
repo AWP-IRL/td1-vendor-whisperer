@@ -420,7 +420,7 @@ select:focus  {
 
 .legend  {
   --margin-left: auto;
-  margin-left: 650px;
+  margin-left: 585px;
   display: flex;
   align-items: center;
   gap: 8px;
