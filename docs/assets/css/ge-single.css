@@ -507,6 +507,47 @@ p {
 	content: "\2796"; /* Unicode character for "minus" sign (-) */
 }
 
+/* ---------- shared base ---------- */
+.comm-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.comm-table th,
+.comm-table td {
+  border-bottom: 1px solid #444;   /* match your dark theme */
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.comm-table thead th {
+  border-bottom: 2px solid #666;
+  cursor: pointer;                 /* sortable headers */
+  white-space: nowrap;
+}
+.col-req { min-width: 55%; }       /* requirement gets the width */
+
+.comm-table .note {
+  display: block;
+  margin-top: 0.25rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* fat touch targets for links */
+.comm-table a,
+.comm-table .reward {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: #d8b96a;                  /* your link color */
+}
+
+.warn-tag { margin-right: 0.3rem; }
+
+/* empty cells: render nothing so desktop rows stay tight */
+.comm-table td:empty { padding: 0.55rem 0.75rem; }
+
 .ge-gallery {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, 150px);
@@ -1154,6 +1195,62 @@ p {
 	}
 	.site-title {
 		font-size: 1rem;
+	}
+	
+	/* hide the header row; labels come from data-label instead */
+	.comm-table thead { display: none; }
+
+	/* linearize each row */
+	.comm-table,
+	.comm-table tbody,
+	.comm-table tr,
+	.comm-table th,
+	.comm-table td {
+		display: block;
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	.comm-table tr {
+		border: 1px solid #444;
+		border-radius: 6px;
+		padding: 0.4rem 0.75rem 0.6rem;
+		margin-bottom: 0.8rem;
+	}
+
+	/* name = card title */
+	.comm-table th[data-label="Name"] {
+		border-bottom: none;
+		font-size: 1.05rem;
+		padding: 0.5rem 0 0.2rem;
+	}
+
+	.comm-table td {
+		border-bottom: none;
+		padding: 0.25rem 0;
+	}
+
+	/* inject labels before each field */
+	.comm-table td[data-label]::before {
+		content: attr(data-label) ": ";
+		font-weight: 600;
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		opacity: 0.7;
+	}
+
+	/* compact meta line: shrink Stages/Reward side by side */
+	.comm-table td[data-label="Stages"],
+	.comm-table td[data-label="Reward"] {
+		display: inline-block;
+		width: auto;
+		margin-right: 1.25rem;
+	}
+
+	/* requirement text wraps naturally; no truncation */
+	.comm-table td[data-label="Requirement"] {
+		margin: 0.3rem 0 0.4rem;
 	}
 }
 
