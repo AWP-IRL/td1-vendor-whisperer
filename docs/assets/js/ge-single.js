@@ -80,6 +80,8 @@
 	mq.addEventListener("change", () => {
 		if (mq.matches && isDrawerOpen()) setDrawer(false);
 	});
+})();
+
 
 	function getTimeZoneDisplayName(zoneNameFormat = "short") {
 		let formatter = new Intl.DateTimeFormat(undefined, {
@@ -88,60 +90,120 @@
 		return formatter.formatToParts(Date.now())
 			.find(part => part.type === "timeZoneName")['value'];
 	}
+	
+/* ---------- Global Event dates ---------- */
+
+(() => {
+	"use strict";
+
+	const DATA_URL = "docs/assets/data/ge-dates.json";
+	const DAY_MS = 86400000;
+	const START_HOUR_UTC = 8;
+	const DEFAULT_CYCLE_DAYS = 168;
+	const DEFAULT_DURATION_DAYS = 7;
+
+	/* "2027-06-07" -> 2027-06-07T08:00:00Z. Full ISO timestamps pass through. */
+	function toInstant(value) {
+		if (!value) return null;
+		const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value).trim());
+		if (m) {
+			return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], START_HOUR_UTC, 0, 0));
+		}
+		const d = new Date(value);
+		return Number.isNaN(d.getTime()) ? null : d;
+	}
+
+	function readSchedule(json) {
+		const cycleDays = Number(json.cycleDays) > 0 ? Number(json.cycleDays) : DEFAULT_CYCLE_DAYS;
+		const durationDays = Number(json.durationDays) > 0 ? Number(json.durationDays) : DEFAULT_DURATION_DAYS;
+
+		const events = (Array.isArray(json.events) ? json.events : [])
+			.map((e) => {
+				const start = toInstant(e.start);
+				if (!start) return null;
+				const end = toInstant(e.end) || new Date(start.getTime() + durationDays * DAY_MS);
+				if (end <= start) return null;
+				return { type: String(e.type || "").trim().toLowerCase(), start, end };
+			})
+			.filter(Boolean)
+			.sort((a, b) => a.start - b.start);
+
+		return { cycleDays, durationDays, events };
+	}
+
+	/* start <= now < end is "running"; otherwise the next start after now. */
+	function resolve(schedule, type, now) {
+		const mine = schedule.events.filter((e) => e.type === type.toLowerCase());
+		if (mine.length === 0) return null;
+
+		const active = mine.find((e) => now >= e.start && now <= e.end);
+		if (active) {
+			return { start: active.start, end: active.end, status: "confirmed", running: true };
+		}
+
+		const next = mine.find((e) => e.start > now);
+		if (next) {
+			return { start: next.start, end: next.end, status: "confirmed", running: false };
+		}
+
+		/* Nothing active and nothing upcoming: project from the most recent entry. */
+		const last = mine[mine.length - 1];
+		const cycleMs = schedule.cycleDays * DAY_MS;
+		let start = last.start.getTime();
+		let guard = 0;
+		while (start <= now.getTime() && guard++ < 1000) {
+			start += cycleMs;
+		}
+		return {
+			start: new Date(start),
+			end: new Date(start + schedule.durationDays * DAY_MS),
+			status: "projected",
+			running: false
+		};
+	}
+
+	/* Local date + time + zone, e.g. "Jun 7, 2027, 10:00 AM GMT+2". */
+	function formatLocal(date) {
+		return new Intl.DateTimeFormat(undefined, {
+			month: "short",
+			day: "numeric",
+			year: "numeric",
+			hour: "numeric",
+			minute: "2-digit",
+			timeZoneName: "short"
+		}).format(date);
+	}
+
+	function render(el, result) {
+		el.querySelector(".ge-next-hdr").textContent = result.running ? "Now:" : "Next:";
+		el.querySelector(".ge-start").textContent = formatLocal(result.start);
+		el.querySelector(".ge-end").textContent = formatLocal(result.end);
+		el.querySelector(".ge-status").textContent =
+			result.status === "projected" ? "(projected)" : "(confirmed)";
+		el.classList.toggle("ge-now", result.running);
+	}
+
+	async function init() {
+		const targets = document.querySelectorAll(".ge-next[data-ge-type]");
+		if (targets.length === 0) return;
+
+		let schedule;
+		try {
+			const res = await fetch(DATA_URL, { cache: "no-cache" });
+			if (!res.ok) throw new Error("HTTP " + res.status);
+			schedule = readSchedule(await res.json());
+		} catch (err) {
+			console.error("GE dates: could not load " + DATA_URL, err);
+			return; /* leave the static markup as-is */
+		}
+
+		const now = new Date();
+		targets.forEach((el) => {
+			const result = resolve(schedule, el.dataset.geType, now);
+			if (result) render(el, result);
+			else console.warn("GE dates: no entries for " + el.dataset.geType);
+		});
+	}
+
+	init();
 })();
-
-// function to get next GE start date, parameter is known previous GE start date
-function nextGEDate (dtmStart) {
-
-	//get next start date
-	var dtmStartNext = new Date(dtmStart);
-	dtmStartNext.setDate(dtmStart.getUTCDate() + 168);
-	var dtmEndNext = new Date(dtmStart);
-	dtmEndNext.setDate(dtmStart.getUTCDate() + 175);
-
-	//compare next end date to today and if today > end date, call recursive
-	var dtmNOW = new Date();
-	var dtmBOD = new Date(dtmNOW.setUTCHours(0,0,0,0));
-	if (dtmBOD > dtmEndNext) {
-		return nextGEDate(dtmStartNext);
-	} else {
-		return dtmStartNext;
-	};
-}
-
-// Process dates in all .ge-next
-var geNexts = document.querySelectorAll(".ge-next");
-geNexts.forEach((element) => {
-	var strGEStart = element.childNodes[2].innerHTML;
-	var dtmGEStart = new Date(strGEStart);
-	var dtmGEStTm = new Date(dtmGEStart.setUTCHours(8,0,0,0));
-	var dtmGEEnTm = new Date(dtmGEStTm);
-	var dtmGEEnd = new Date(dtmGEStTm);
-	dtmGEEnTm.setDate(dtmGEStTm.getUTCDate() + 7);
-	dtmGEEnd.setDate(dtmGEStTm.getUTCDate() + 7);
-	var dtmNOW = new Date();
-	var dtmBOD = new Date();
-	var dtmBOD = new Date(dtmBOD.setUTCHours(0,0,0,0));
-	//var dtmBOD = dtmNow;
-	if (dtmNOW > dtmGEEnTm) {
-		const start  = element.querySelector(".ge-start");
-		const end    = element.querySelector(".ge-end");
-		const status = element.querySelector(".ge-status");
-		const hdr    = element.querySelector(".ge-next-hdr");
-		var dtmGEStartNext = nextGEDate(dtmGEStart);
-		const strGEStartNext = dtmGEStartNext.toLocaleString('en-US', { month: 'short' }) + " " + dtmGEStartNext.getDate() + ", " + dtmGEStartNext.getFullYear();
-		var dtmGEEndNext = new Date(dtmGEStartNext);
-		dtmGEEndNext.setDate(dtmGEStartNext.getUTCDate() + 7);
-		const strGEEndNext = dtmGEEndNext.toLocaleString('en-US', { month: 'short' }) + " " + dtmGEEndNext.getDate() + ", " + dtmGEEndNext.getFullYear();
-		start.textContent = strGEStartNext;
-		end.textContent = strGEEndNext;
-		status.textContent = "(projected)";
-	} else if (dtmNOW >= dtmGEStTm && dtmNOW <= dtmGEEnTm) {
-		hdr.textContent = "Now: ";
-		element.classList.add("ge-now");
-	} else {
-		//GE is in the future, nothing to do
-	};
-
-})
-

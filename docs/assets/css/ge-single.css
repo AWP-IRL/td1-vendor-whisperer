@@ -394,6 +394,9 @@ p {
 	color: var(--menu-brand);
 }
 
+.ge-now .ge-next-hdr,
+.ge-now .ge-status { color: var(--menu-brand); }
+
 .ttl {
 	color: #ff7f00;
 	font-weight: bold;
