@@ -13,8 +13,6 @@
   	/* site body text */
   	--menu-ink-soft: #b9b9b9;
   	/* site body links */
-	--col-sup: #af4296;
-	--col-spe: #5080ff;
   	--menu-border: #2a2a2a;
   	--menu-speed: 250ms;
   	--drawer-width: min(320px, 85vw);
@@ -367,18 +365,6 @@ p {
 	margin-bottom: 14px;
 }
 
-.td0 {
-	background-color: #1c1c1c;
-}
-
-.td1 {
-	background-color: #2f2f2f;
-}
-
-.tdt {
-	text-align: left;
-}
-
 .main-container a:link, .main-container a:visited {
 	color: var(--menu-brand);
 }
@@ -393,43 +379,6 @@ p {
 	justify-content: center;
 }
 
-.st {
-  color: #78c832;
-}
-
-.sp {
-  color: #5572d4;
-}
-
-.su, .ve {
-  color: #9b5a88;
-}
-
-.he, .el, .ch {
-  color: #e69f16;
-}
-
-.cl, .gs {
-	color: #1dd074;
-}
-
-.ex {
-	color: #cf5231;
-}
-
-.min {
-  color: #F24241;
-}
-
-.ne {
-  color: #ffd500;
-}
-
-.timer {
-	font-size: 12px;
-	color: #b7b7b7;
-}
-
 .ttl {
 	color: #ff7f00;
 	font-weight: bold;
@@ -437,62 +386,6 @@ p {
 
 .ttls {
 	color: #b7b7b7;
-}
-
-.ge-now {
-	color: #ff7f00;
-}
-
-.sec1 {
-	background-color: #1c1c1c;
-	font-size: 13.333px;
-	padding: 5px;
-}
-
-.sec2 {
-	background-color: #2f2f2f;
-	font-size: 13.333px;
-	padding: 5px;
-}
-
-.collapsible {
-	font-family: Lexend,Arial,Tahoma,Verdana,sans-serif;
-	cursor: pointer;
-	padding: 8px;
-	width: 100%;
-	border: none;
-	border-bottom: solid;
-	border-bottom-width: 1px;
-	border-bottom-color: #b9b9b9;
-	text-align: left;
-	outline: none;
-	font-size: 16px;
-}
-
-.collapsible:hover {
-	background-color: #000;
-	color: #fff;
-}
-
-.content {
-	display: grid;
-	grid-template-rows: auto;
-	padding: 8px 8px;
-	display: none;
-	overflow:auto;
-	max-height:400px;
-}
-
-.collapsible:after {
-	content: '\02795'; /* Unicode character for "plus" sign (+) */
-	font-size: 13px;
-	color: white;
-	float: right;
-	margin-left: 5px;
-}
-
-.active:after {
-	content: "\2796"; /* Unicode character for "minus" sign (-) */
 }
 
 /* ---------- shared base ---------- */
@@ -1159,7 +1052,7 @@ p {
 }
 
 /* xxl */
-@media only screen (max-width: 1536px) {
+@media (max-width: 1536px) {
 	.body-container {
 		max-width: 1280px;
 	}
