@@ -344,19 +344,7 @@ body {
 	color: #f3f3f3;
 	font-size: 14px;
 }
-/*
-th {
-	background-color: #000;
-	color: var(--menu-brand);
-	font-weight: bold;
-	min-width: 35px;
-}
 
-td {
-	background-color: #000;
-	text-align: right;
-}
-*/
 h1 {
 	color: var(--menu-brand);
 	font-size: 24px;
@@ -512,13 +500,11 @@ p {
   border-collapse: collapse;
   width: 100%;
   font-size: 0.875rem;
-  font-weight: normal;
   line-height: 1.45;
 }
 .comm-table th,
 .comm-table td {
-  border-bottom: 1px solid #444;   /* match your dark theme */
-  /*padding: 0.55rem 0.75rem;*/
+  border-bottom: 1px solid #444;
   text-align: left;
   vertical-align: top;
 }
@@ -541,7 +527,6 @@ p {
 .comm-table a,
 .comm-table .reward {
   display: inline-block;
-  /*padding: 0.35rem 0;*/
   color: #d8b96a;                  /* your link color */
 }
 
