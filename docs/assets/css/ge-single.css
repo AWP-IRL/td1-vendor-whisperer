@@ -505,6 +505,7 @@ p {
 .comm-table th,
 .comm-table td {
   border-bottom: 1px solid #444;
+  font-weight: normal;
   text-align: left;
   vertical-align: top;
 }
