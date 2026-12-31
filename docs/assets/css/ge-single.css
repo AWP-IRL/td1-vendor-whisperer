@@ -136,15 +136,28 @@
   }
 
   /* ---------- Menu list ---------- */
-  .menu {
-  	list-style: none;
-  }
+	.menu {
+		list-style: none;
+	}
+  
 	.menu-close {
-		display: flex; align-items: center; justify-content: center;
-		width: 44px; height: 44px; margin-left: auto;
-		background: none; border: 1px solid var(--menu-border);
-		border-radius: 10px; color: var(--menu-ink);
-		font-size: 1.5rem; line-height: 1; cursor: pointer;
+		position: absolute;
+		top: 0.75rem;
+		right: 0.75rem;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		background: var(--menu-surface);
+		border: 1px solid var(--menu-border);
+		border-radius: 10px;
+		color: var(--menu-ink);
+		font-family: inherit;
+		font-size: 1.5rem;
+		line-height: 1;
+		cursor: pointer;
 	}
 
   .menu a,

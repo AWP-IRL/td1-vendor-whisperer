@@ -47,10 +47,6 @@
 
 	backdrop.addEventListener("click", () => setDrawer(false));
 
-	document.querySelectorAll("[data-menu-close]").forEach(el =>
-		el.addEventListener("click", () => setDrawer(false))
-	);
-
 	nav.addEventListener("click", (event) => {
 		const toggle = event.target.closest(".submenu-toggle");
 		if (toggle) {
