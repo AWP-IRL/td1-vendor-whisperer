@@ -344,7 +344,7 @@ body {
 	color: #f3f3f3;
 	font-size: 14px;
 }
-
+/*
 th {
 	background-color: #000;
 	color: var(--menu-brand);
@@ -356,7 +356,7 @@ td {
 	background-color: #000;
 	text-align: right;
 }
-
+*/
 h1 {
 	color: var(--menu-brand);
 	font-size: 24px;
@@ -539,7 +539,7 @@ p {
 .comm-table a,
 .comm-table .reward {
   display: inline-block;
-  padding: 0.35rem 0;
+  /*padding: 0.35rem 0;*/
   color: #d8b96a;                  /* your link color */
 }
 
