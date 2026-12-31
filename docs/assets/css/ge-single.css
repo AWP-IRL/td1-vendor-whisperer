@@ -466,7 +466,7 @@ p {
 	justify-content: flex-end;
 	height: 150px;
 	width: 100%;
-	padding: 0;
+	padding: 0 5px;
 	overflow: hidden;
 	border-radius: 10px;
 	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -530,8 +530,8 @@ p {
 .item_title {
 	display: block;
 	font-weight: 700;
-	margin: 0;
-	width: 130px;
+	margin: 0 5px;
+	width: 140px;
 	overflow-wrap: break-word;
 	color: #ffffff;
 	font-size: 12px;
