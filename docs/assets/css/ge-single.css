@@ -526,7 +526,7 @@ p {
   border-bottom: 2px solid #666;
   cursor: pointer;                 /* sortable headers */
   white-space: nowrap;
-  color: var(--menu-brand);         
+  color: #b7b7b7;         
 }
 .col-req { min-width: 55%; }       /* requirement gets the width */
 
