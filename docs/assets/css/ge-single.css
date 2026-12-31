@@ -124,8 +124,7 @@
 		transform: translateX(-100%);
 		transition: transform var(--menu-speed) ease;
 		z-index: 40;
-		overflow: hidden;            /* was overflow-y: auto */
-		overscroll-behavior: contain;
+		overflow: hidden;
 		display: flex;
 		flex-direction: column;
 		padding: 0.75rem 0.75rem 0;
@@ -148,9 +147,6 @@
 		position: static;
 		align-self: flex-end;
 		flex: 0 0 auto;
-		top: 0.75rem;
-		right: 0.75rem;
-		z-index: 1;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -394,6 +390,10 @@ p {
 	justify-content: center;
 }
 
+.ge-now {
+	color: var(--menu-brand);
+}
+
 .ttl {
 	color: #ff7f00;
 	font-weight: bold;
@@ -457,7 +457,7 @@ p {
 	grid-template-columns: repeat(auto-fit, 150px);
 	row-gap: 5px;
 	column-gap: 5px;
-	justify-content: left;
+	justify-content: start;
 	max-width: 100%;
 	margin: auto;
 }
@@ -533,8 +533,9 @@ p {
 .item_title {
 	display: block;
 	font-weight: 700;
-	margin: 0 5px;
-	width: 140px;
+    margin: 0;
+	width: 100%;
+    padding: 0 5px;
 	overflow-wrap: break-word;
 	color: #ffffff;
 	font-size: 12px;

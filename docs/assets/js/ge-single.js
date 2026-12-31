@@ -12,7 +12,7 @@
 		nav.classList.toggle("open", open);
 		backdrop.classList.toggle("visible", open);
 		document.body.classList.toggle("menu-open", open);
-
+		nav.inert = !open;
 		if (open) {
 			(nav.querySelector("a") || nav).focus();
 		} else {
@@ -78,7 +78,7 @@
 
 	const mq = window.matchMedia("(min-width: 48em)");
 	mq.addEventListener("change", () => {
-		if (!mq.matches && isDrawerOpen()) setDrawer(false);
+		if (mq.matches && isDrawerOpen()) setDrawer(false);
 	});
 
 	function getTimeZoneDisplayName(zoneNameFormat = "short") {
@@ -124,16 +124,20 @@ geNexts.forEach((element) => {
 	var dtmBOD = new Date(dtmBOD.setUTCHours(0,0,0,0));
 	//var dtmBOD = dtmNow;
 	if (dtmNOW > dtmGEEnTm) {
+		const start  = element.querySelector(".ge-start");
+		const end    = element.querySelector(".ge-end");
+		const status = element.querySelector(".ge-status");
+		const hdr    = element.querySelector(".ge-next-hdr");
 		var dtmGEStartNext = nextGEDate(dtmGEStart);
 		const strGEStartNext = dtmGEStartNext.toLocaleString('en-US', { month: 'short' }) + " " + dtmGEStartNext.getDate() + ", " + dtmGEStartNext.getFullYear();
 		var dtmGEEndNext = new Date(dtmGEStartNext);
 		dtmGEEndNext.setDate(dtmGEStartNext.getUTCDate() + 7);
 		const strGEEndNext = dtmGEEndNext.toLocaleString('en-US', { month: 'short' }) + " " + dtmGEEndNext.getDate() + ", " + dtmGEEndNext.getFullYear();
-		element.childNodes[2].innerHTML = strGEStartNext;
-		element.childNodes[4].innerHTML = strGEEndNext;
-		element.childNodes[6].innerHTML = "(projected)";
+		start.textContent = strGEStartNext;
+		end.textContent = strGEEndNext;
+		status.textContent = "(projected)";
 	} else if (dtmNOW >= dtmGEStTm && dtmNOW <= dtmGEEnTm) {
-		element.childNodes[0].innerHTML = "Now: ";
+		hdr.textContent = "Now: ";
 		element.classList.add("ge-now");
 	} else {
 		//GE is in the future, nothing to do
