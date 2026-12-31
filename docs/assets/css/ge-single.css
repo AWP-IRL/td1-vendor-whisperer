@@ -339,7 +339,8 @@ h1 {
 
 h2 {
 	color: var(--menu-brand);
-	font-size: 12px;
+	font-size: 14px;
+	margin-top: 14px;
 }
 
 p {
