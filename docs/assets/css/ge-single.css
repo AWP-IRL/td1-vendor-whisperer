@@ -545,7 +545,10 @@ p {
   color: #d8b96a;                  /* your link color */
 }
 
-.warn-tag { margin-right: 0.3rem; }
+.warn-tag { 
+	margin-left: 0.3rem;
+	color: var(--menu-brand);
+}
 
 /* empty cells: render nothing so desktop rows stay tight */
 .comm-table td:empty { padding: 0.55rem 0.75rem; }
