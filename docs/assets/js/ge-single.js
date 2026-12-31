@@ -45,7 +45,9 @@
 
 	hamburger.addEventListener("click", () => setDrawer(!isDrawerOpen()));
 
-	backdrop.addEventListener("click", () => setDrawer(false));
+	document.querySelectorAll("[data-menu-close]").forEach((el) => {
+		el.addEventListener("click", () => setDrawer(false));
+	});
 
 	nav.addEventListener("click", (event) => {
 		const toggle = event.target.closest(".submenu-toggle");
@@ -132,7 +134,7 @@ geNexts.forEach((element) => {
 		element.childNodes[6].innerHTML = "(projected)";
 	} else if (dtmNOW >= dtmGEStTm && dtmNOW <= dtmGEEnTm) {
 		element.childNodes[0].innerHTML = "Now: ";
-		element.classList.class =  element.classList.add("ge-now");
+		element.classList.add("ge-now");
 	} else {
 		//GE is in the future, nothing to do
 	};

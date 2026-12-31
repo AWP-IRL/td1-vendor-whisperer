@@ -114,34 +114,40 @@
   }
 
   /* ---------- Drawer (LEFT side) ---------- */
-  .site-nav {
-  	position: fixed;
-  	top: 0;
-  	left: 0;
-  	bottom: 0;
-  	width: var(--drawer-width);
-  	background: var(--menu-surface);
-  	border-right: 1px solid var(--menu-border);
-  	box-shadow: 4px 0 24px rgb(0 0 0 / 0.55);
-  	transform: translateX(-100%);
-  	transition: transform var(--menu-speed) ease;
-  	z-index: 40;
-  	overflow-y: auto;
-  	overscroll-behavior: contain;
-  	padding: 0.75rem;
-  }
+	.site-nav {
+		position: fixed;
+		top: 0; left: 0; bottom: 0;
+		width: var(--drawer-width);
+		background: var(--menu-surface);
+		border-right: 1px solid var(--menu-border);
+		box-shadow: 4px 0 24px rgb(0 0 0 / 0.55);
+		transform: translateX(-100%);
+		transition: transform var(--menu-speed) ease;
+		z-index: 40;
+		overflow: hidden;            /* was overflow-y: auto */
+		overscroll-behavior: contain;
+		display: flex;
+		flex-direction: column;
+		padding: 0.75rem 0.75rem 0;
+	}
 
   .site-nav.open {
   	transform: translateX(0);
   }
 
   /* ---------- Menu list ---------- */
-	.menu {
-		list-style: none;
+	.site-nav > .menu {
+		flex: 1 1 auto;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		margin-top: 0.5rem;
+		padding-bottom: 0.75rem;
 	}
   
 	.menu-close {
-		position: absolute;
+		position: static;
+		align-self: flex-end;
+		flex: 0 0 auto;
 		top: 0.75rem;
 		right: 0.75rem;
 		z-index: 1;
