@@ -419,14 +419,16 @@ p {
   font-weight: normal;
   text-align: left;
   vertical-align: top;
+  padding-right: 20px;
 }
 .comm-table thead th {
   border-bottom: 2px solid #666;
-  cursor: pointer;                 /* sortable headers */
   white-space: nowrap;
   color: #b7b7b7;         
 }
-.col-req { min-width: 55%; }       /* requirement gets the width */
+.col-req { 
+	min-width: 55%;
+}       /* requirement gets the width */
 
 .comm-table .note {
   display: block;
@@ -453,7 +455,6 @@ p {
 .ge-gallery {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, 150px);
-	grid-auto-rows: 150px;
 	row-gap: 5px;
 	column-gap: 5px;
 	justify-content: left;
@@ -474,6 +475,7 @@ p {
 	background-position: 50% 50%;
 	background-repeat: no-repeat;
 	background-size: contain;
+	scroll-margin-top: 5rem;
 }
 
 .item-0-01 {
