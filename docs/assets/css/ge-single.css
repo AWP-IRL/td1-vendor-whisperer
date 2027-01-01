@@ -411,6 +411,7 @@ p {
   border-collapse: collapse;
   font-size: 0.875rem;
   line-height: 1.45;
+  table-layout: auto;
 }
 .comm-table th,
 .comm-table td {
