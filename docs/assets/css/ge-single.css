@@ -618,8 +618,8 @@ p {
 	}
 
 	/* compact meta line: shrink Stages/Reward side by side */
-	.comm-table td[data-label="Stages"],
-	.comm-table td[data-label="Reward"] {
+	.comm-table td[data-label="Stages"]:not(:empty),
+	.comm-table td[data-label="Reward"]:not(:empty) {
 		display: inline-block;
 		width: auto;
 		margin-right: 1.25rem;
