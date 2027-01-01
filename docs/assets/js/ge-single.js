@@ -4,6 +4,11 @@
 	const hamburger = document.querySelector(".hamburger");
 	const nav = document.getElementById("site-nav");
 	const backdrop = document.querySelector(".backdrop");
+	
+	nav.inert = true;
+	nav.querySelectorAll(".submenu-toggle[aria-expanded='false']").forEach((btn) => {
+		btn.nextElementSibling.inert = true;
+	});
 
 	/* ---------- Drawer open/close ---------- */
 
@@ -13,6 +18,9 @@
 		backdrop.classList.toggle("visible", open);
 		document.body.classList.toggle("menu-open", open);
 		nav.inert = !open;
+		document.querySelectorAll(".site-header, #main, .skip-link").forEach((el) => {
+			el.inert = open;
+		});
 		if (open) {
 			(nav.querySelector("a") || nav).focus();
 		} else {
@@ -30,6 +38,7 @@
 	function closeAllSubmenus(root = nav) {
 		root.querySelectorAll(".submenu-toggle[aria-expanded='true']").forEach(btn => {
 			btn.setAttribute("aria-expanded", "false");
+			btn.nextElementSibling.inert = true;
 			btn.closest("li").classList.remove("open");
 		});
 	}
@@ -39,6 +48,7 @@
 		const open = btn.getAttribute("aria-expanded") === "true";
 		btn.setAttribute("aria-expanded", String(!open));
 		li.classList.toggle("open", !open);
+		li.querySelector(".submenu").inert = !(!open);
 	}
 
 	/* ---------- Events ---------- */
@@ -68,28 +78,14 @@
 		);
 		if (openToggles.length > 0) {
 			const deepest = openToggles[openToggles.length - 1];
-			deepest.setAttribute("aria-expanded", "false");
-			deepest.closest("li").classList.remove("open");
+			toggleSubmenu(deepest);
 			deepest.focus();
 		} else {
 			setDrawer(false);
 		}
 	});
 
-	const mq = window.matchMedia("(min-width: 48em)");
-	mq.addEventListener("change", () => {
-		if (mq.matches && isDrawerOpen()) setDrawer(false);
-	});
 })();
-
-
-	function getTimeZoneDisplayName(zoneNameFormat = "short") {
-		let formatter = new Intl.DateTimeFormat(undefined, {
-			timeZoneName: zoneNameFormat
-		});
-		return formatter.formatToParts(Date.now())
-			.find(part => part.type === "timeZoneName")['value'];
-	}
 	
 /* ---------- Global Event dates ---------- */
 

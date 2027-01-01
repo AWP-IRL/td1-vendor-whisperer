@@ -391,11 +391,8 @@ p {
 }
 
 .ge-now {
-	color: var(--menu-brand);
+	color: var(--menu-yellow);
 }
-
-.ge-now .ge-next-hdr,
-.ge-now .ge-status { color: var(--menu-brand); }
 
 .ttl {
 	color: #ff7f00;
@@ -462,7 +459,6 @@ p {
 	column-gap: 5px;
 	justify-content: start;
 	max-width: 100%;
-	margin: auto;
 }
 
 .gallery-item {
