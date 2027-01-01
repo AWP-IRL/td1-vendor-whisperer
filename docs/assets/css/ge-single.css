@@ -487,6 +487,58 @@ p {
 	scroll-margin-top: 5rem;
 }
 
+.item-0-01 {
+	background-image: url('../../../docs/assets/images/ge/Assault-Piggy_mask.png');
+}
+
+.item-0-02 {
+	background-image: url('../../../docs/assets/images/ge/Assault-Hockey_mask.png');
+}
+
+.item-0-03 {
+	background-image: url('../../../docs/assets/images/ge/Assault-Happy_mask.png');
+}
+
+.item-0-04 {
+	background-image: url('../../../docs/assets/images/ge/Assault-Figurehead_patch.png');
+}
+
+.item-0-05 {
+	background-image: url('../../../docs/assets/images/ge/Assault-Cost_Control_patch.png');
+}
+
+.item-0-06 {
+	background-image: url('../../../docs/assets/images/ge/Assault-Flaming_Skull_patch.png');
+}
+
+.item-0-07 {
+	background-image: url('../../../docs/assets/images/ge/Assault-Manhattan_Massacre_patch.png');
+}
+
+.item-0-11 {
+	background-image: url('../../../docs/assets/images/ge/Assault-1-Vectors-Magma.png');
+}
+
+.item-0-12 {
+	background-image: url('../../../docs/assets/images/ge/Assault-1-Vectors-Engineer.png');
+}
+
+.item-0-13 {
+	background-image: url('../../../docs/assets/images/ge/Assault-2-Shirt.png');
+}
+
+.item-0-14 {
+	background-image: url('../../../docs/assets/images/ge/Assault-2-Pants.png');
+}
+
+.item-0-15 {
+	background-image: url('../../../docs/assets/images/ge/Assault-2-Shoes.png');
+}
+
+.item-0-16 {
+	background-image: url('../../../docs/assets/images/ge/Assault-3-Vectors-Roboto.png');
+}
+
 .item-1-01 {
 	background-image: url('../../../docs/assets/images/ge/Strike-Classic_mask.png');
 }
