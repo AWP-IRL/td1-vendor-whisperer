@@ -430,12 +430,11 @@ p {
 	white-space: nowrap;
 	width: fit-content;
 }
-.col-req { 
-	min-width: 55%;
-}       /* requirement gets the width */
+
 .comm-table .r0 {
 	background-color: #222;
 }
+
 .comm-table .note {
   display: block;
   margin-top: 0.25rem;
