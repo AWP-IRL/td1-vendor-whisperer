@@ -409,7 +409,7 @@ p {
 /* ---------- shared base ---------- */
 .comm-table {
   border-collapse: collapse;
-  width: 100%;
+  width: max-content;
   font-size: 0.875rem;
   line-height: 1.45;
 }
