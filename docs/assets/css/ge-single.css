@@ -420,11 +420,13 @@ p {
   text-align: left;
   vertical-align: top;
   padding-right: 20px;
+  width: max-content;
 }
 .comm-table thead th {
   border-bottom: 2px solid #666;
   white-space: nowrap;
-  color: #b7b7b7;         
+  color: #b7b7b7;
+  width: max-content;
 }
 .col-req { 
 	min-width: 55%;
