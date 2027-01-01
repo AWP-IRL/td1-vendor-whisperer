@@ -457,6 +457,11 @@ p {
 /* empty cells: render nothing so desktop rows stay tight */
 .comm-table td:empty { padding: 0.55rem 0.75rem; }
 
+.comm-table td[data-label="Stages"],
+.comm-table td[data-label="Reward"] {
+	white-space: nowrap;
+}	
+
 .ge-gallery {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, 150px);
