@@ -409,7 +409,7 @@ p {
 /* ---------- shared base ---------- */
 .comm-table {
   border-collapse: collapse;
-  width: max-content;
+  width: fit-content;
   font-size: 0.875rem;
   line-height: 1.45;
 }
@@ -420,13 +420,13 @@ p {
   text-align: left;
   vertical-align: top;
   padding-right: 20px;
-  width: max-content;
+  width: fit-content;
 }
 .comm-table thead th {
   border-bottom: 2px solid #666;
   white-space: nowrap;
   color: #b7b7b7;
-  width: max-content;
+  width: fit-content;
 }
 .col-req { 
 	min-width: 55%;
