@@ -791,6 +791,11 @@ p {
 	background: rgba(67, 67, 67, 0.75);
 }
 
+.cred-table {
+	margin-left: auto;
+	margin-right: auto;
+}
+
 .cred-table th {
 	background-color: #000;
 	color: var(--menu-brand);
