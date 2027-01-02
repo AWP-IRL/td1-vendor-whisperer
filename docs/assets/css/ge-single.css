@@ -801,7 +801,7 @@ p {
 .cred-table td {
 	background-color: #000;
 	text-align: right;
-	padding: 0 5px;
+	padding: 0 10px;
 }
 
 .cred-table td.td0 {
