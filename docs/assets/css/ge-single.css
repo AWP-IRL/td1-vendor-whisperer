@@ -797,7 +797,7 @@ p {
 }
 
 .cred-table th {
-	background-color: #000;
+	background-color: #111;
 	color: var(--menu-brand);
 	font-weight: bold;
 	min-width: 35px;
