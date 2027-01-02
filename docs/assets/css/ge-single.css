@@ -804,15 +804,15 @@ p {
 	padding: 0 5ps;
 }
 
-.cred-table .td0 {
+.cred-table td.td0 {
 	background-color: #1c1c1c;
 }
 
-.cred-table .td1 {
+.cred-table td.td1 {
 	background-color: #2f2f2f;
 }
 
-.cred-table .tdt {
+.cred-table td.tdt {
 	text-align: left;
 }
 
